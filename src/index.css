@@ -1,0 +1,34 @@
+:root, * {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+/*
+color scheme:
+0E2148
+483AA0
+7965C1
+E3D095
+*/
+
+.leaflet-container {
+width: 100%;
+height: 40vh;
+}
+
+.leaflet-routing-container {
+  font-size: 12px; /* Make text smaller */
+  max-height: 200px; /* Limit height */
+  max-width: 300px; /* Limit width */
+  overflow-y: auto; /* Scroll if too long */
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background-color: #0E2148;
+}
+
