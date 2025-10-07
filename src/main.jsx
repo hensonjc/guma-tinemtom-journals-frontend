@@ -43,6 +43,7 @@ import LogOff from './pages/LogOff';
 import Tags from './pages/Tags';
 import AccountAdder from './pages/subpages/AccountAdder';
 import Settings from './pages/Settings';
+import Loading from './pages/subpages/Loading';
 
 const router = createBrowserRouter([
   {

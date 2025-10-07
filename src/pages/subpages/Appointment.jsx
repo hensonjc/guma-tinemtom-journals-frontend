@@ -9,6 +9,7 @@ import InteractiveMap from '../../components/InteractiveMap';
 import Collaborators from '../../components/Collaborators';
 
 import ErrorSubPage from './ErrorSubPage';
+import Loading from './Loading';
 
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -148,12 +149,14 @@ function Appointment() {
 
     }, [data])
 
-    
+    if (error) {
+        return <ErrorSubPage message="Failed to load appointment data. Please try again later." />;
+    }
 
     return (
         <>
-        { typeof(id) !== "undefined" || !params.hasOwnProperty("id") || error || isLoading ? 
-        <ErrorSubPage message={error?.message}/> : 
+        { typeof(id) !== "undefined" || !params.hasOwnProperty("id") || isLoading ? 
+        <Loading /> : 
         <Grid container direction="column" sx={{ width: "100%" }}>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
                 <Typography variant="h5" sx={{ marginBottom: "1rem" }}>

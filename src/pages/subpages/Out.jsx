@@ -18,6 +18,8 @@ import constants from '../../utils/constants.js';
 
 import useNavigationData from '../../utils/useNavigationData';
 
+import Loading from './Loading.jsx';
+
 function Out() {
 
     const params = useParams();
@@ -177,10 +179,14 @@ function Out() {
 
     console.log("out collaborators:", data?.outreachInformation?.collaborators);
 
+    if (error) {
+        return <ErrorSubPage message="Failed to load outreach data. Please try again later." />;
+    }
+
     return (
         <>
-        { !params.hasOwnProperty("id") || isLoading || error ? 
-        <ErrorSubPage message={error?.message}/> : 
+        { !params.hasOwnProperty("id") || isLoading ? 
+        <Loading /> : 
         <Grid container direction="column" sx={{ width: "100%" }}>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
                 <Typography variant="h5" sx={{ marginBottom: "1rem" }}>

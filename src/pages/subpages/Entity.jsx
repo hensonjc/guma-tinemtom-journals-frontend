@@ -10,6 +10,7 @@ import InteractiveMap from '../../components/InteractiveMap';
 import TagsManager from '../../components/TagsManager';
 
 import ErrorSubPage from './ErrorSubPage';
+import Loading from './Loading';
 
 function Entity() {
 
@@ -142,12 +143,14 @@ function Entity() {
     
     const { data, isLoading, error } = useSWR(`/v1/appointments/${params.id}`, fetcher);
 
-    
+    if (error) {
+        return <ErrorSubPage message="Failed to load entity data. Please try again later." />;
+    }
 
     return (
         <>
-        { !params.hasOwnProperty("id") || isLoading || error ? 
-        <ErrorSubPage /> : 
+        { !params.hasOwnProperty("id") || isLoading ? 
+        <Loading /> : 
         <Grid container direction="column" sx={{ width: "100%" }}>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
                 <Typography variant="h5" sx={{ marginBottom: "1rem" }}>

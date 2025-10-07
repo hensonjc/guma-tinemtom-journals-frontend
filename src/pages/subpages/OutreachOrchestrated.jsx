@@ -12,6 +12,7 @@ import constants from '../../utils/constants';
 import { DataGrid } from '@mui/x-data-grid';
 
 import useNavigationData from '../../utils/useNavigationData';
+import Loading from './Loading';
 
 function OutreachOrchestrated() {
 
@@ -198,10 +199,14 @@ function OutreachOrchestrated() {
 
     }
 
+    if (error) {
+        return <ErrorSubPage message="Failed to load outreach session data. Please try again later." />;
+    }
+
     return (
         <>
-        { !params.hasOwnProperty("id") || isLoading || error ? 
-        <ErrorSubPage /> : 
+        { !params.hasOwnProperty("id") || isLoading ? 
+        <Loading /> : 
         <Grid container direction="column" sx={{ width: "100%" }}>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
                 <Typography variant="h5" sx={{ marginBottom: "1rem" }}>
