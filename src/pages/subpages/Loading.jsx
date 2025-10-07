@@ -1,4 +1,4 @@
-import { Skeleton, Stack } from "@mui/material";
+import { Skeleton, Stack, Grid } from "@mui/material";
 
 function Loading() {
 
@@ -7,17 +7,19 @@ function Loading() {
     }
 
     return (
-        <Stack spacing={2}>
-            <Skeleton variant="text" sx={styles('3rem', "75%")} animation={"pulse"}/>
-            <Skeleton variant="text" sx={styles('2rem', "50%")} animation={"pulse"}/>
-            <Skeleton variant="text" sx={styles('2rem', "25%")} animation={"pulse"}/>
-            <Skeleton variant="text" sx={styles('2rem', "25%")} animation={"pulse"}/>
-            <Skeleton variant="text" sx={styles('2rem', "25%")} animation={"pulse"}/>
-            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
-            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
-            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
-            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
-        </Stack>
+        <Grid container direction="column" sx={{ width: "100%" }}>
+            <Stack spacing={2}>
+                <Skeleton variant="text" sx={styles('3rem', "75%")} animation={"pulse"}/>
+                <Skeleton variant="text" sx={styles('2rem', "50%")} animation={"pulse"}/>
+                <Skeleton variant="text" sx={styles('2rem', "25%")} animation={"pulse"}/>
+                <Skeleton variant="text" sx={styles('2rem', "25%")} animation={"pulse"}/>
+                <Skeleton variant="text" sx={styles('2rem', "25%")} animation={"pulse"}/>
+                <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
+                <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
+                <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
+                <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ bgcolor: 'grey.300' }}/>
+            </Stack>
+        </Grid>
     );
 
 };
