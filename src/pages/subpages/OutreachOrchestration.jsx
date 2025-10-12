@@ -148,7 +148,7 @@ function OutreachOrchestration() {
                     />              
             </Grid>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12}} sx={{ marginBottom: "1rem", minHeight: "100vh" }}>
-                    <InteractiveMap fullSize={false} coordinates={[...coordinates]} showGoogleMapsButton={false} />
+                    <InteractiveMap fullSize={false} coordinates={[...coordinates]} />
             </Grid>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12}}>
                 <Button variant="contained" color="primary" onClick={onSubmitHandler} disabled={selectedRows.length === 0}>
