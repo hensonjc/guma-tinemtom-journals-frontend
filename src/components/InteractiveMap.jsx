@@ -6,6 +6,9 @@ import { createControlComponent } from '@react-leaflet/core';
 import { useEffect, useState } from 'react';
 import { Grid, Button } from '@mui/material';
 
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
 import constants from '../utils/constants';
 
 function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordinates=[[13.444304, 144.7875], [13.444304, 144.7975]], markers=[], showGoogleMapsButton=true }) {
@@ -44,6 +47,14 @@ function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordina
     }, [])
 
     // 13.434334, 144.803045
+
+    const defaultIcon = L.icon({
+        iconUrl: markerIcon,
+        shadowUrl: markerShadow,
+        iconAnchor: [12, 41] // Adjust the anchor point as needed
+    });
+
+    L.Marker.prototype.options.icon = defaultIcon;
     
     function RoutingMachine() {
 
@@ -93,7 +104,7 @@ function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordina
                     </Popup>
                 </Marker> */}
                 { markers.map((marker, index) => (
-                    <Marker key={index} position={marker.position} zIndexOffset={1}>
+                    <Marker icon={defaultIcon} key={index} position={marker.position} zIndexOffset={1}>
                         <Popup>
                             Name: {marker.popupText}
                         </Popup>
