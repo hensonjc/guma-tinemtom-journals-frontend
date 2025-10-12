@@ -8,7 +8,7 @@ import { Grid, Button } from '@mui/material';
 
 import constants from '../utils/constants';
 
-function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordinates=[[13.444304, 144.7875], [13.444304, 144.7975]], markers=[] }) {
+function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordinates=[[13.444304, 144.7875], [13.444304, 144.7975]], markers=[], showGoogleMapsButton=true }) {
 
     const [waypoints, setWaypoints] = useState([]);
     const [mapApiKey, setMapApiKey] = useState("");
@@ -103,7 +103,9 @@ function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordina
             </MapContainer>
         </Grid>
         <Grid>
-            <Button variant="contained" onClick={handleGoogleMaps}>Check Waypoints in Google Maps</Button>
+            { showGoogleMapsButton && (
+                <Button variant="contained" onClick={handleGoogleMaps}>Check Waypoints in Google Maps</Button>
+            )}
         </Grid>
     </Grid>
   );

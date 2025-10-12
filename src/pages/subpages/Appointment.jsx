@@ -142,7 +142,7 @@ function Appointment() {
             return;
         }
 
-        const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/outreach/complete/${params.id}`, {
+        const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/appointment/complete/${params.id}`, {
             method: "PUT",
             credentials: "include"
         });
