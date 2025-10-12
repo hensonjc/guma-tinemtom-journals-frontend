@@ -164,6 +164,31 @@ function Out() {
 
     }
 
+    const markAsComplete = async () => {
+        if (!confirm("Are you sure you want to mark this outreach as complete? This action cannot be undone.")) {
+            return;
+        }
+
+        const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/outreach/complete/${params.id}`, {
+            method: "PUT",
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error("Failed to mark outreach as complete:", response.statusText);
+            alert("Failed to mark outreach as complete: " + response.statusText);
+            return;
+        }
+
+        if (data) {
+            console.log("Outreach marked as complete successfully.");
+            alert("Outreach marked as complete successfully.");
+        }
+
+    }
+
     const { data, isLoading, error } = useSWR(`/v1/entities/${params.id}`, fetcher);
 
     useEffect(() => {
@@ -208,6 +233,9 @@ function Out() {
                 </Typography>
                 <Typography variant="body1" sx={{ marginBottom: "1rem"}} gutterBottom>
                     Updated At: {data?.updatedAt ? new Date(data.updatedAt).toLocaleString() : "N/A"}
+                </Typography>
+                <Typography variant="body1" sx={{ marginBottom: "1rem"}} gutterBottom>
+                    Completed At: {data?.outreachInformation?.completedAt ? new Date(data.outreachInformation.completedAt).toLocaleString() : "N/A"}
                 </Typography>
             </Grid>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
@@ -270,6 +298,21 @@ function Out() {
                                     :
                                     <Button variant="contained" color="primary" onClick={becomeCollaborator}>
                                         Become Collaborator
+                                    </Button>
+                                }
+                            </Grid>
+                            <Grid item>
+                                <Typography variant="body1" sx={{ marginTop: "1rem", marginBottom: "1rem"}}>
+                                    If the outreach has been completed, you can mark it as complete here.
+                                </Typography>
+                                {
+                                    data?.outreachInformation?.completed ?
+                                    <Button variant="contained" color="success" disabled>
+                                        Outreach Completed
+                                    </Button>
+                                    :
+                                    <Button variant="contained" color="success" onClick={markAsComplete}>
+                                        Mark as Complete
                                     </Button>
                                 }
                             </Grid>

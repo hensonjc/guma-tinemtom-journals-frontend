@@ -136,6 +136,32 @@ function Appointment() {
 
     }
 
+    const markAsComplete = async () => {
+
+        if (!confirm("Are you sure you want to mark this outreach as complete? This action cannot be undone.")) {
+            return;
+        }
+
+        const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/outreach/complete/${params.id}`, {
+            method: "PUT",
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error("Failed to mark outreach as complete:", response.statusText);
+            alert("Failed to mark outreach as complete: " + response.statusText);
+            return;
+        }
+
+        if (data) {
+            console.log("Successfully marked outreach as complete");
+            alert("Successfully marked outreach as complete");
+        }
+
+    }
+
     const { data, error, isLoading, mutate } = useSWR(`/v1/appointments/${params.id}`, fetcher);
 
     useEffect(() => {
@@ -178,6 +204,9 @@ function Appointment() {
                 </Typography>
                 <Typography variant="body1" sx={{ marginBottom: "1rem"}} gutterBottom>
                     Updated At: {data?.updatedAt ? new Date(data.updatedAt).toLocaleString() : "N/A"}
+                </Typography>
+                <Typography variant="body1" sx={{ marginBottom: "1rem"}} gutterBottom>
+                    Completed At: {data?.appointmentInformation?.completedAt ? new Date(data.appointmentInformation.completedAt).toLocaleString() : "N/A"}
                 </Typography>
             </Grid>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
@@ -250,6 +279,21 @@ function Appointment() {
                                 <Button variant="contained" color="primary" onClick={becomeCollaborator}>
                                     Become Collaborator
                                 </Button>
+                                }
+                            </Grid>
+                            <Grid item>
+                                <Typography variant="body1" sx={{ marginTop: "1rem", marginBottom: "1rem"}}>
+                                    If the appointment has been completed, you can mark it as complete here.
+                                </Typography>
+                                {
+                                    data?.appointmentInformation?.completed ?
+                                    <Button variant="contained" color="success" disabled>
+                                        Appointment Completed
+                                    </Button>
+                                    :
+                                    <Button variant="contained" color="success" onClick={markAsComplete}>
+                                        Mark as Complete
+                                    </Button>
                                 }
                             </Grid>
                         </Grid>
