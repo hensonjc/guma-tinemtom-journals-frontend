@@ -45,6 +45,22 @@ import AccountAdder from './pages/subpages/AccountAdder';
 import Settings from './pages/Settings';
 import Loading from './pages/subpages/Loading';
 
+// need to load the map assets
+
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+delete L.Icon.Default.prototype._getIconUrl;
+
+L.Icon.Default.mergeOptions({
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
+
+// map assets ^
+
 const router = createBrowserRouter([
   {
     errorElement: <Home><Error /></Home>,
