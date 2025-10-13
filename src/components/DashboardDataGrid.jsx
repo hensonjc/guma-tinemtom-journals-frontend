@@ -54,7 +54,7 @@ function DashboardDataGrid({ rowSelection=true, rows, columns, receiverFn, recei
                     pagination
                     checkboxSelectionVisibleOnly={false}
                     keepNonExistentRowsSelected={true}
-                    loading={isLoading}
+                    loading={isLoading || error}
                     getRowId={(row) => row._id }
         />
     );

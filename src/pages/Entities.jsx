@@ -15,6 +15,11 @@ function Entities() {
                               Icon={EmojiPeopleIcon} />
             </Grid>
             <Grid size={{ lg: 4, md: 6, sm: 12, xs: 12 }}>
+            <DashboardButton label="Entities Search" 
+                              navigateTo="/entities/search" 
+                              Icon={EmojiPeopleIcon} />
+            </Grid>
+            <Grid size={{ lg: 4, md: 6, sm: 12, xs: 12 }}>
             <DashboardButton label="Entity Tools" 
                               navigateTo="/coming-soon" 
                               Icon={EmojiPeopleIcon} />

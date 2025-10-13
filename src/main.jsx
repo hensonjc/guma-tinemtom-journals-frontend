@@ -44,6 +44,7 @@ import Tags from './pages/Tags';
 import AccountAdder from './pages/subpages/AccountAdder';
 import Settings from './pages/Settings';
 import Loading from './pages/subpages/Loading';
+import EntitiesSearcher from './pages/subpages/EntitiesSearcher';
 
 const router = createBrowserRouter([
   {
@@ -167,6 +168,10 @@ const router = createBrowserRouter([
               {
                 path: "/entities/manage/mass-add",
                 Component: EntitiesMassAdder
+              },
+              {
+                path: "/entities/search",
+                Component: EntitiesSearcher
               }
             ]
           },

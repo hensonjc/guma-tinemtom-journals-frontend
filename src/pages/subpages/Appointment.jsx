@@ -138,7 +138,7 @@ function Appointment() {
 
     const markAsComplete = async () => {
 
-        if (!confirm("Are you sure you want to mark this outreach as complete? This action cannot be undone.")) {
+        if (!confirm("Are you sure you want to mark this appointment as complete? This action cannot be undone.")) {
             return;
         }
 
@@ -150,14 +150,14 @@ function Appointment() {
         const data = await response.json();
 
         if (!response.ok) {
-            console.error("Failed to mark outreach as complete:", response.statusText);
-            alert("Failed to mark outreach as complete: " + response.statusText);
+            console.error("Failed to mark appointment as complete:", response.statusText);
+            alert("Failed to mark appointment as complete: " + response.statusText);
             return;
         }
 
         if (data) {
-            console.log("Successfully marked outreach as complete");
-            alert("Successfully marked outreach as complete");
+            console.log("Successfully marked appointment as complete");
+            alert("Successfully marked appointment as complete");
         }
 
     }
@@ -308,7 +308,7 @@ function Appointment() {
                     <AccordionDetails>
                         <Grid container direction="column" sx={{ marginBottom: "1rem" }}>
                             <Typography variant="body1" sx={{ marginBottom: "1rem"}}>
-                                You can edit outreach related parameters here.
+                                You can edit appointment related parameters here.
                             </Typography>
                         </Grid>
                         <Grid container direction="column" sx={{ marginBottom: "0.3rem" }}>
@@ -317,7 +317,7 @@ function Appointment() {
                             </Typography>                            
                         </Grid>
                         <Grid container direction="column" sx={{ marginBottom: "1rem" }}>
-                            <TextField label="Outreach Notes" variant="outlined" fullWidth value={notes} onChange={(e) => setNotes(e.target.value)} />
+                            <TextField label="Appointment Notes" variant="outlined" fullWidth value={notes} onChange={(e) => setNotes(e.target.value)} />
                         </Grid>
                         <Grid container direction="column" sx={{ marginBottom: "0.3rem" }}>
                             <Typography variant="body1" sx={{ fontWeight: "bolder" }}>
