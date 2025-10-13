@@ -54,7 +54,7 @@ function Account() {
         formData.append("email", email);
         formData.append("role", role);
 
-        if (password && password.trim() !== "" && password.length >= 8) {
+        if (password && password.trim() !== "") {
             formData.append("password", password);
         }
 
