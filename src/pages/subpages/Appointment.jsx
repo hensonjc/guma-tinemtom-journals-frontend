@@ -8,6 +8,8 @@ import Tracking from '../../components/Tracking';
 import InteractiveMap from '../../components/InteractiveMap';
 import Collaborators from '../../components/Collaborators';
 
+import useNavigationData from '../../utils/useNavigationData';
+
 import ErrorSubPage from './ErrorSubPage';
 import Loading from './Loading';
 
@@ -25,6 +27,7 @@ function Appointment() {
     const params = useParams();
     const [latitude, setLatitude] = useState(0);
     const [longitude, setLongitude] = useState(0);
+    const [navigate, _] = useNavigationData();
 
     const [isCollaboratorOnThisAppointment, setIsCollaboratorOnThisAppointment] = useState(false);
 
