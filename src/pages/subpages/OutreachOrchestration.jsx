@@ -19,9 +19,10 @@ function OutreachOrchestration() {
         setCoordinates([]);
 
         for (const i of selectedRows.entries()) {
-           const location = i[1].location.coordinates;
-           const longitude = location[1];
-           const latitude = location[0];
+           const location = i[1]?.location?.coordinates;
+           if (!location) continue;
+           const longitude = location[1] || null;
+           const latitude = location[0] || null;
            setCoordinates((prev) => [...prev, [ longitude, latitude ]]);
         }
 
@@ -93,14 +94,14 @@ function OutreachOrchestration() {
 
             const entityList = [];
 
-            selectedRows.forEach((row) => {
-                entityList.push({
-                    entity: row._id,
-                    name: row.name
-                });
-            });
+            selectedRows.forEach((row, id) => {
 
-            console.log(entityList);
+                entityList.push({
+                    entity: row?._id || id,
+                    name: row?.name || "Entity"
+                });
+
+            });
 
             const response = await fetch(`${constants.BACKEND_SERVER}/v1/outreachSession/create`, {
                 method: 'POST',
@@ -147,7 +148,7 @@ function OutreachOrchestration() {
                     fetcherLink={`/v1/entities/outreach/${search ? search : null}`} fetcherFn={search ? fetchOutreachWithSearch : fetchOutreach} 
                     />              
             </Grid>
-            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12}} sx={{ marginBottom: "1rem", minHeight: "100vh" }}>
+            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12}} sx={{ marginBottom: "1rem" }}>
                     <InteractiveMap fullSize={false} coordinates={[...coordinates]} />
             </Grid>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12}}>
