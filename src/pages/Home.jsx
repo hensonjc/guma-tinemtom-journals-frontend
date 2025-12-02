@@ -4,7 +4,11 @@ import NavigationMenu from "../components/NavigationMenu";
 import { Button, Grid } from "@mui/material";
 import Page from "../components/Page";
 
+import MeasuringDashboard from "../components/MeasuringDashboard";
+
 function Home({ children }) {
+
+
 
     return (
         <>

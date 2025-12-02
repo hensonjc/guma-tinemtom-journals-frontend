@@ -11,7 +11,7 @@ import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
 import constants from '../utils/constants';
 
-function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordinates=[[13.444304, 144.7875], [13.444304, 144.7975]], markers=[], showGoogleMapsButton=true }) {
+function InteractiveMap({ center=[13.444304, 144.7875], directions=true, fullSize=false, coordinates=[[13.444304, 144.7875], [13.444304, 144.7975]], markers=[], showGoogleMapsButton=true }) {
 
     const [waypoints, setWaypoints] = useState([]);
     const [mapApiKey, setMapApiKey] = useState("");
@@ -72,7 +72,7 @@ function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordina
 
     }
 
-    const RoutingMachineControl = createControlComponent(RoutingMachine);
+    const RoutingMachineControl = directions ? createControlComponent(RoutingMachine) : null;
 
     function handleGoogleMaps() {
         if (waypoints.length === 0) return;
@@ -110,7 +110,7 @@ function InteractiveMap({ center=[13.444304, 144.7875], fullSize=false, coordina
                         </Popup>
                     </Marker>
                 )) }
-                <RoutingMachineControl />
+                { directions ? <RoutingMachineControl /> : null }
             </MapContainer>
         </Grid>
         <Grid>

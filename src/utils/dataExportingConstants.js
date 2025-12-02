@@ -1,0 +1,42 @@
+const dataExportingConstants = [
+  "name",
+  "address",
+  "type",
+  "status",
+  "district",
+  "region",
+  "country",
+  "city",
+  "zipCode",
+  // "location",                // object with type/coordinates
+  "tags",                    // array of ObjectIds
+  "outreachInformation.outreachStageInProgress",
+  "outreachInformation.outreachStatus",
+  "outreachInformation.outreachScheduledDate",
+  "outreachInformation.outreachStatusReason",
+  "outreachInformation.outreachSteps.step",
+  //"outreachInformation.outreachSteps.timestamp",
+  "outreachInformation.outreachNotes",
+  // "outreachInformation.collaborators",
+  "outreachInformation.createdAt",
+  "outreachInformation.updatedAt",
+  "outreachInformation.completed",
+  "outreachInformation.completedAt",
+  "appointmentInformation.appointmentStageInProgress",
+  "appointmentInformation.appointmentStatus",
+  "appointmentInformation.appointmentScheduledDate",
+  "appointmentInformation.appointmentStatusReason",
+  "appointmentInformation.appointmentSteps.step",
+  // "appointmentInformation.appointmentSteps.timestamp",
+  "appointmentInformation.appointmentNotes",
+  // "appointmentInformation.collaborators",
+  "appointmentInformation.createdAt",
+  "appointmentInformation.updatedAt",
+  "appointmentInformation.completed",
+  "appointmentInformation.completedAt",
+  "isLegacyEntry",
+  "createdAt",
+  "updatedAt"
+]
+
+export default dataExportingConstants;

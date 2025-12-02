@@ -69,6 +69,13 @@ function Tracking({ isAppointment = false, trackingAPI, trackingData, entityId, 
                                 {!isAppointment && <MenuItem value="Rejected">Rejected Survey Session</MenuItem>}
                                 <MenuItem value="Cancelled">Cancelled</MenuItem>
                                 <MenuItem value="Delayed">Delayed</MenuItem>
+                                <MenuItem value="Cannot Locate">Cannot Locate</MenuItem>
+                                <MenuItem value="Unreachable">Unreachable</MenuItem>
+                                <MenuItem value="Unsafe">Unsafe</MenuItem>
+                                <MenuItem value="Commercial Building">Commercial Building</MenuItem>
+                                <MenuItem value="Government Building">Government Building</MenuItem>
+                                <MenuItem value="Weather Conditions">Weather Conditions</MenuItem>
+                                <MenuItem value="Staff Emergency">Emergency</MenuItem>
                                 <MenuItem value="Rescheduled">Rescheduled</MenuItem>
                         </Select>
                         <Button onClick={onPushHandler} variant="contained" color="primary" width="10%">

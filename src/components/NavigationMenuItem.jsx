@@ -12,6 +12,7 @@ import PortraitRoundedIcon from '@mui/icons-material/PortraitRounded';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
+import DataObjectIcon from '@mui/icons-material/DataObject';
 
 function MenuNavigationItem({ icon, label, navigateTo, isMobile=false }) {
 
@@ -66,6 +67,9 @@ function MenuNavigationItem({ icon, label, navigateTo, isMobile=false }) {
                 break;
             case "logoff":
                 setSelectedIcon(<LogoutIcon sx={{ color: 'white'}} />)
+                break;
+            case "data":
+                setSelectedIcon(<DataObjectIcon sx={{ color: 'white'}} />)
                 break;
             
             default:

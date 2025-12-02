@@ -1,6 +1,6 @@
 
 import { Gauge, gaugeClasses } from '@mui/x-charts/Gauge';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 
 function ChartGauge({ value = 1, valueMax = 100 }) {
 

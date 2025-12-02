@@ -45,6 +45,13 @@ import AccountAdder from './pages/subpages/AccountAdder';
 import Settings from './pages/Settings';
 import Loading from './pages/subpages/Loading';
 import EntitiesSearcher from './pages/subpages/EntitiesSearcher';
+import Data from './pages/Data';
+import DataExporter from './pages/subpages/DataExporter';
+import DashboardCreator from './pages/subpages/DashboardCreator';
+import Dashboard from './pages/subpages/Dashboard';
+import HeatmapViewer from './pages/subpages/HeatmapViewer';
+import MeasuringDashboard from './components/MeasuringDashboard';
+import QuickAnalytics from './pages/subpages/QuickAnalytics';
 
 const router = createBrowserRouter([
   {
@@ -54,7 +61,10 @@ const router = createBrowserRouter([
         path: "/",
         Component: Home,
         children: [
-          {index: true, Component: () => <RouteNavigation name="Home" requiresAuthentication={true} />},
+          {
+            index: true, 
+            Component: () => <RouteNavigation name="Home" requiresAuthentication={true} />
+          },
           {
             path: "/schedule",
             Component: () => <RouteNavigation name="Schedule" requiresAuthentication={true} />,
@@ -212,6 +222,36 @@ const router = createBrowserRouter([
               {
                 index: true,
                 Component: Tags
+              }
+            ]
+          },
+          {
+            path: "/data",
+            Component: () => <RouteNavigation name="Data" requiresAuthentication={true}/>, 
+            children: [
+              {
+                index: true,
+                Component: Data
+              },
+              {
+                path: "/data/exporter",
+                Component: DataExporter
+              },
+              {
+                path: "/data/creator",
+                Component: DashboardCreator
+              },
+              {
+                path: "/data/dashboard",
+                Component: Dashboard
+              },
+              {
+                path: "/data/heatmap",
+                Component: HeatmapViewer
+              },
+              {
+                path: "/data/quick-analytics",
+                Component: QuickAnalytics
               }
             ]
           },

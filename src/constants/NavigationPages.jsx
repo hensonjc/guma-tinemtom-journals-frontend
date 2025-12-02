@@ -6,6 +6,7 @@ const NavigationPages = [
     { navigateTo: "/appointments", name: "Appointments", icon: 'appointments' },
     { navigateTo: "/accounts", name: "Accounts", icon: 'accounts' },
     { navigateTo: "/tags", name: "Tags", icon: 'tags' },
+    { navigateTo: "/data", name: "Data", icon: 'data' },
     // { navigateTo: "/journal", name: "Journal" },
     // { navigateTo: "/report", name: "Report" },
     { navigateTo: "/settings", name: "Settings", icon: 'settings' },
