@@ -67,9 +67,6 @@ function QuickAnalytics() {
             <Grid item lg={4} md={6} sm={12} xs={12}>
                 <Analytic title="Mean Time for Outreach and Appointment combined" statistic={Math.ceil(data?.meanTotalTimeFromOutreachToAppointment)} suffix=" days" />
             </Grid>
-            <Grid item lg={4} md={6} sm={12} xs={12}>
-                <Analytic title="Mean Time for Outreach and Appointment combined" statistic={Math.ceil(data?.meanTotalTimeFromOutreachToAppointment)} suffix=" days" />
-            </Grid>
         </Grid>
     );
 
