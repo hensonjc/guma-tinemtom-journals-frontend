@@ -205,14 +205,6 @@ const router = createBrowserRouter([
                 path: "/accounts/manage/add",
                 Component: AccountAdder
               }
-              // {
-              //   path: "/accounts/manage/:id",
-              //   Component: Account
-              // },
-              // {
-              //   path: "/accounts/manage/add",
-              //   Component: AccountAdder
-              // }
             ]
           },
           {
