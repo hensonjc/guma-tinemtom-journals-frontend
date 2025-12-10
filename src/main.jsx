@@ -269,7 +269,7 @@ const router = createBrowserRouter([
           },
           {
             path: "/settings",
-            Component: () => <RouteNavigation name="Settings" />,
+            Component: () => <RouteNavigation name="Settings" requiresAuthentication={true}/>,
             children: [
               {
                 index: true,
