@@ -20,6 +20,8 @@ import useNavigationData from '../../utils/useNavigationData';
 
 import Loading from './Loading.jsx';
 
+import TagsManager from '../../components/TagsManager.jsx';
+
 function Out() {
 
     const params = useParams();
@@ -367,7 +369,7 @@ function Out() {
                     </AccordionDetails>
                 </Accordion>
             </Grid>
-            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
+            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
                 <Accordion>
                     <AccordionSummary>
                         <Typography variant="h6">Audit Log</Typography>
@@ -379,6 +381,16 @@ function Out() {
                     </AccordionDetails>
                 </Accordion>
              </Grid>
+            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
+                <Accordion>
+                    <AccordionSummary>
+                        <Typography variant="h6">Tags</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                        <TagsManager tags={data?.tags || []} />
+                    </AccordionDetails>
+                </Accordion>
+            </Grid>
         </Grid>
         }
         </>

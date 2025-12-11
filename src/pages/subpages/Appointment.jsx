@@ -21,6 +21,8 @@ import dayjs from 'dayjs';
 
 import constants from '../../utils/constants';
 
+import TagsManager from '../../components/TagsManager';
+
 // Individual appointment page by ID.
 function Appointment() {
 
@@ -340,7 +342,7 @@ function Appointment() {
                     </AccordionDetails>
                 </Accordion>
             </Grid>
-            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
+            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
                 <Accordion>
                     <AccordionSummary>
                         <Typography variant="h6">Audit Log</Typography>
@@ -349,6 +351,16 @@ function Appointment() {
                         <Typography variant="body1" sx={{ marginBottom: "1rem"}} gutterBottom>
                             Additional details about the appointment will go here.
                         </Typography>
+                    </AccordionDetails>
+                </Accordion>
+            </Grid>
+            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
+                <Accordion>
+                    <AccordionSummary>
+                        <Typography variant="h6">Tags</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                        <TagsManager tags={data?.tags || []} />
                     </AccordionDetails>
                 </Accordion>
             </Grid>
