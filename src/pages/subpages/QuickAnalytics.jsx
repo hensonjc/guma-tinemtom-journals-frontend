@@ -62,7 +62,7 @@ function QuickAnalytics() {
                 <Analytic title="Mean Time for Outreach" statistic={Math.ceil(data?.meanTimeToOutreach)} suffix=" days" />
             </Grid>
             <Grid item lg={4} md={6} sm={12} xs={12}>
-                <Analytic title="Mean Time for Appointment" statistic={Math.ceil(data?.meanTimeToAppointment)} suffix=" days" />
+                <Analytic title="Mean Time for Appointment (Hours)" statistic={Math.ceil(data?.meanTimeToAppointmentHours)} suffix=" hours" />
             </Grid>
             <Grid item lg={4} md={6} sm={12} xs={12}>
                 <Analytic title="Mean Time for Outreach and Appointment combined" statistic={Math.ceil(data?.meanTotalTimeFromOutreachToAppointment)} suffix=" days" />
@@ -73,3 +73,4 @@ function QuickAnalytics() {
 };
 
 export default QuickAnalytics;
+export { Analytic };

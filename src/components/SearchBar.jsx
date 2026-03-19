@@ -1,7 +1,8 @@
-import { TextField, Button, Grid } from '@mui/material';
+import { TextField, Button, Grid, Radio, RadioGroup, FormControlLabel } from '@mui/material';
 import { useState } from 'react'
+import { Form } from 'react-router';
 
-function SearchBar({ receiverFn }) {
+function SearchBar({ receiverFn, optionsReceiverFn, haveOptions = false }) {
 
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -10,6 +11,12 @@ function SearchBar({ receiverFn }) {
     return receiverFn(searchTerm);
 
   };
+
+  const handleOptionSelect = (option) => {
+
+    return optionsReceiverFn(option);
+
+    };
 
   return (
     <Grid container spacing={2} alignItems="center" justifyContent="center" sx={{ marginBottom: 2, width: '100%' }}>
@@ -32,6 +39,15 @@ function SearchBar({ receiverFn }) {
                 Search
             </Button>
         </Grid>
+        {haveOptions && (
+            <Grid container size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ mt: 2 }} >
+                <RadioGroup row defaultValue={"all"} onChange={(e) => handleOptionSelect(e.target.value)}>
+                    <FormControlLabel value="all" control={<Radio />} label="Find All Matching Entities" />
+                    <FormControlLabel value="toBeMailed" control={<Radio />} label="Find Entities To Be Mailed" />
+                    <FormControlLabel value="alreadyMailed" control={<Radio />} label="Find Entities Already Mailed" />
+                </RadioGroup>
+            </Grid>
+        )}
     </Grid>
   );
 };

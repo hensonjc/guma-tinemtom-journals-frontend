@@ -11,6 +11,7 @@ function EntitiesSearcher() {
 
     const [ loading, setLoading ] = useState(false);
     const [ search, setSearch ] = useState("");
+    const [ options, setOptions ] = useState(null);
     const [ selectedRows, setSelectedRows ] = useState([]);
     const [ navigate, _ ] = useNavigationData();
 
@@ -34,8 +35,11 @@ function EntitiesSearcher() {
     const onSearchHandler = useCallback(async () => {
 
         try {
-
-            const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/search?q=${encodeURIComponent(search)}`, { credentials: "include" });
+            setLoading(true);
+            const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/search?q=${encodeURIComponent(search)}${options ? `&option=${encodeURIComponent(options)}` : ""}`, 
+            { credentials: "include",
+                method: "GET"
+             });
             
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -43,14 +47,14 @@ function EntitiesSearcher() {
             const data = await response.json();
 
             console.log(data);
-
+            setLoading(false);
             return data?.entities;
 
         } catch (error) {
             console.error("Error fetching search results:", error);
         }
 
-    }, [search]);
+    }, [search, options]);
 
     return (
         <Grid container direction="column" sx={{ width: "100%" }}>
@@ -66,10 +70,10 @@ function EntitiesSearcher() {
                     </Typography>
                 </Grid>
                 <Grid container sx={{ width: "100%" }}>
-                    <SearchBar receiverFn={(searchTerm) => setSearch(searchTerm)} />
+                    <SearchBar haveOptions={true} receiverFn={(searchTerm) => setSearch(searchTerm)} optionsReceiverFn={(options) => setOptions(options)}/>
                 </Grid>
                 <Grid container sx={{ width: "100%" }}>
-                    <DashboardDataGrid loading={loading} rowSelection={false} rowSelectionModel={selectedRows} rowSelectionHandlerFn={(data) => setSelectedRows(data)} checkboxSelection={false} columns={columns} fetcherFn={onSearchHandler} fetcherLink={`/v1/entities/search?q=${encodeURIComponent(search)}`} receiverFn={(data) => data}/>
+                    <DashboardDataGrid loading={loading} rowSelection={false} rowSelectionModel={selectedRows} rowSelectionHandlerFn={(data) => setSelectedRows(data)} checkboxSelection={false} columns={columns} fetcherFn={onSearchHandler} fetcherLink={`/v1/entities/search?q=${encodeURIComponent(search)}${options ? `&option=${encodeURIComponent(options)}` : ""}`} receiverFn={(data) => data}/>
                 </Grid>
             </Grid>
         </Grid>

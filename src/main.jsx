@@ -52,6 +52,8 @@ import Dashboard from './pages/subpages/Dashboard';
 import HeatmapViewer from './pages/subpages/HeatmapViewer';
 import MeasuringDashboard from './components/MeasuringDashboard';
 import QuickAnalytics from './pages/subpages/QuickAnalytics';
+import UserAnalytics from './pages/subpages/UserAnalytics';
+import UserAnalytic from './pages/subpages/UserAnalytic';
 
 const router = createBrowserRouter([
   {
@@ -244,6 +246,14 @@ const router = createBrowserRouter([
               {
                 path: "/data/quick-analytics",
                 Component: QuickAnalytics
+              },
+              {
+                path: "/data/user-analytics",
+                Component: UserAnalytics
+              },
+              {
+                path: "/data/user-analytics/:id",
+                Component: UserAnalytic
               }
             ]
           },

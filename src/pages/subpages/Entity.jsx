@@ -1,4 +1,4 @@
-import { Grid, Typography, Accordion, AccordionSummary, AccordionDetails, Button, TextField } from '@mui/material';
+import { Grid, Typography, Accordion, AccordionSummary, AccordionDetails, Button, TextField, Checkbox } from '@mui/material';
 import { useState } from "react";
 import { useParams } from 'react-router';
 import useSWR from 'swr';
@@ -8,6 +8,7 @@ import constants from '../../utils/constants';
 import useNavigationData from '../../utils/useNavigationData';
 import InteractiveMap from '../../components/InteractiveMap';
 import TagsManager from '../../components/TagsManager';
+import Notes from '../../components/Notes';
 
 import ErrorSubPage from './ErrorSubPage';
 import Loading from './Loading';
@@ -30,6 +31,10 @@ function Entity() {
     const [region, setRegion] = useState("");
     const [country, setCountry] = useState("");
     const [zipCode, setZipCode] = useState("");
+    const [notes, setNotes] = useState([]);
+
+    const [toSendMailTo, setToSendMailTo] = useState(false);
+    const [alreadySentMail, setAlreadySentMail] = useState(false);
 
     const fetcher = async () => {
 
@@ -52,6 +57,9 @@ function Entity() {
             setRegion(data.entity.region || "");
             setCountry(data.entity.country || "");
             setZipCode(data.entity.zipCode || "");
+            setToSendMailTo(data.entity?.toSendMailTo || false);
+            setAlreadySentMail(data.entity?.alreadySentMail || false);
+            setNotes(data.entity?.notes || []);
 
             return data.entity;
         
@@ -104,6 +112,54 @@ function Entity() {
 
     };
 
+    const toggleToSendMailTo = async () => {
+
+        const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/toggleToSendMailTo/${params.id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'include'
+        });
+
+        if (!response.ok) {
+            console.error("Error toggling toSendMailTo for entity:", response.statusText);
+            throw new Error(`HTTP error! status: ${response.status}`);
+        };
+
+        const data = await response.json();
+
+        if (data) {
+            console.log("toSendMailTo toggled successfully:", data);
+            setToSendMailTo(data.entity.toSendMailTo);
+        }
+
+    };
+
+    const toggleAlreadySentMail = async () => {
+
+        const response = await fetch(`${constants.BACKEND_SERVER}/v1/entities/toggleAlreadySentMail/${params.id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'include'
+        });
+
+        if (!response.ok) {
+            console.error("Error toggling alreadySentMail for entity:", response.statusText);
+            throw new Error(`HTTP error! status: ${response.status}`);
+        };
+
+        const data = await response.json();
+
+        if (data) {
+            console.log("alreadySentMail toggled successfully:", data);
+            setAlreadySentMail(data.entity.alreadySentMail);
+        }
+
+    };
+
     const submitEdits = async () => {
 
         if (!confirm("Are you sure you want to submit these changes?")) {
@@ -146,6 +202,8 @@ function Entity() {
     if (error) {
         return <ErrorSubPage message="Failed to load entity data. Please try again later." />;
     }
+
+    console.log(data);
 
     return (
         <>
@@ -362,20 +420,36 @@ function Entity() {
              <Grid container size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}} >
                     
             </Grid>
-            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }}>
+            <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
                 <Accordion>
                     <AccordionSummary>
-                        <Typography variant="h6">Audit Log</Typography>
+                        <Typography variant="h6">Mailing Status</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <Typography variant="body1" sx={{ marginBottom: "1rem"}} gutterBottom>
-                            Additional details about the entity will go here.
-                        </Typography>
+                        <Grid container size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}} direction="column">
+                            <Grid item xs={6}>
+                                <Checkbox checked={toSendMailTo} onChange={toggleToSendMailTo} />
+                                <Typography variant="body1" display="inline">Label Entity as To Send Mail To</Typography>
+                            </Grid>
+                            <Grid item xs={6}>
+                                <Checkbox checked={alreadySentMail} onChange={toggleAlreadySentMail} />
+                                <Typography variant="body1" display="inline">Label Entity as Already Sent Mail</Typography>
+                            </Grid>
+                        </Grid>
                     </AccordionDetails>
                 </Accordion>
              </Grid>
-             <Grid container size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}} >
-                    
+             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}} >
+                <Accordion>
+                    <AccordionSummary>
+                        <Typography variant="h6">Notes</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                        <Grid container size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}} direction="column">
+                                <Notes notes={notes} />
+                        </Grid>
+                    </AccordionDetails>
+                </Accordion>  
             </Grid>
             <Grid size={{ lg: 12, md: 12, sm: 12, xs: 12 }} sx={{ marginBottom: "1rem"}}>
                 <Accordion>

@@ -32,6 +32,11 @@ function Data() {
                               navigateTo="/data/quick-analytics"
                               Icon={DataObjectIcon} />
             </Grid>
+            <Grid size={{ lg: 4, md: 6, sm: 12, xs: 12 }}>
+            <DashboardButton label="User Analytics" 
+                              navigateTo="/data/user-analytics"
+                              Icon={DataObjectIcon} />
+            </Grid>
         </Grid>
     </Grid>);
 };
